@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 FROM oven/bun:1.4.5 AS deps
 
 WORKDIR /app
@@ -11,7 +12,9 @@ COPY packages/db/package.json ./packages/db/package.json
 COPY packages/lookup/package.json ./packages/lookup/package.json
 COPY packages/shared/package.json ./packages/shared/package.json
 
-RUN bun install --frozen-lockfile --production
+ARG TARGETARCH
+RUN --mount=type=cache,id=feruz-crawler-bun-${TARGETARCH},target=/root/.bun/install/cache \
+    bun install --frozen-lockfile --production
 
 # IMPORTANT: build this image for linux/amd64. The CloakBrowser stealth Chromium
 # (CloakHQ/chromium-stealth-builds) ships Linux x64 + macOS arm64 only — there is
