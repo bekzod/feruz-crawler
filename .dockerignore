@@ -1,9 +1,20 @@
 .git
 .context
-node_modules
-dist
-coverage
+**/node_modules
+**/dist
+**/coverage
 .env
 .env.*
 .DS_Store
 .cloakbrowser
+
+# Repository metadata, docs, and test fixtures are not runtime inputs.
+.github
+Dockerfile
+docker-compose.yml
+AGENTS.md
+README.md
+docs
+design-qa*
+**/*.test.*
+packages/crawler/test
